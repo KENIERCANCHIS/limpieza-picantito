@@ -161,7 +161,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-se
 .tip .i{color:var(--bad);margin-top:1px}
 
 /* Onboarding / sheet */
-.locals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.locals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .lcard{border:2px solid transparent;background:var(--surface);border-radius:20px;padding:0;overflow:hidden;text-align:left;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
 .lcard:active{transform:scale(.98)}
 .lcard img{width:100%;aspect-ratio:1/1;object-fit:cover;max-width:100%;background:var(--field)}
@@ -299,8 +299,8 @@ details.q p{margin:0;padding:0 14px 14px 54px;color:var(--ok);font-weight:700;fo
 (() => {
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const DSHORT=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
-const LOCALS={P1:"Picantito 1",P2:"Picantito 2"};
-const PHOTO={P1:"picantito-1",P2:"picantito-2"};
+const LOCALS={P1:"Picantito 1",P2:"Picantito 2",P2N:"Picantito 2 · Noche"};
+const PHOTO={P1:"picantito-1",P2:"picantito-2",P2N:"picantito-2"};
 const ZCOLOR={"SALÓN":"--z-salon","TERRAZA":"--z-terraza","SALÓN 1":"--z-salon1","SALÓN 2":"--z-salon2","CAJA":"--z-caja","1.ER PISO":"--z-p1","1.ER PISO (PT)":"--z-p1t","2.º PISO":"--z-p2","2.º PISO (apoyo)":"--z-p2a","3.ER PISO":"--z-p3","APOYO (HOST)":"--z-host"};
 const TICON={"Baños":"toilet-paper","Pisos":"brush","Mesas y sillas":"armchair","Menaje":"tools-kitchen-2","Basura":"trash","Equipos":"plug","Útiles":"spray","Exterior":"plant-2","Almacén":"package","Bebidas":"cup","Vidrios":"window","Servicio":"heart-handshake"};
 const FIXED=["CAJA","APOYO (HOST)"];
@@ -371,6 +371,7 @@ function renderMiZona(){
   if(S.name&&!roster(S.local).some(r=>r.nombre===S.name))S.name=null;
   if(!S.name){v.innerHTML=topBar()+onboarding();return}
   const d=S.day,l=S.local,zone=currentZone();
+  if(l==="P2N")S.mom="close";
   const me=roster(l).find(r=>r.nombre===S.name);const isMine=!S.other||S.other===me.dias[d];
   let h=topBar()+`
   <div class="hello"><div class="avatar" aria-hidden="true">${esc(initials(S.name))}</div><div class="txt"><div class="hi">Hola 👋</div><div class="nm">${esc(S.name)}</div></div>
@@ -453,7 +454,7 @@ function closeSheet(){
 function renderHoy(){
   const v=document.getElementById("v-hoy"),d=S.hoyDay;
   let h=`<div class="page-h"><h2>Tablero del día</h2><p>Para el briefing: quién está en cada zona, si falta alguien y el mensaje para el grupo.</p></div>`+daysRow(d,"hday");
-  for(const l of ["P1","P2"]){
+  for(const l of Object.keys(LOCALS)){
     const we=d>=5,lines=[];let miss=0;
     const rows=zonesOf(l).map(z=>{
       const ppl=whoIn(l,z.zona,d),need=we?z.minSD:z.minLV,T=tasksFor(l,z.zona,d),all=[...T.open,...T.close];

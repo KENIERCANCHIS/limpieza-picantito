@@ -1,34 +1,43 @@
 /* =====================================================================
    DATOS DEL SISTEMA DE LIMPIEZA · EL PICANTITO
-   Cada semana solo cambia LUNES y las filas de ROL.
+   Cada semana solo cambia LUNES y las filas de ROL (P1, P2 y P2N = turno noche del P2).
    Zona libre = "—". Las zonas deben escribirse igual que en ZONAS.
    ===================================================================== */
 window.DATA = {
   // Fecha del lunes de la semana del rol (AAAA-MM-DD)
-  lunes: "2026-11-16",
+  lunes: "2026-11-23",
 
   // ROL: nombre y zona de lunes a domingo
   rol: {
     P1: [
-      { nombre: "Jhafat", dias: ["SALÓN", "TERRAZA", "SALÓN", "—", "TERRAZA", "SALÓN 2", "SALÓN 1"] },
-      { nombre: "Darwin", dias: ["TERRAZA", "SALÓN", "—", "TERRAZA", "SALÓN", "SALÓN 1", "TERRAZA"] },
-      { nombre: "Carlos", dias: ["—", "—", "TERRAZA", "SALÓN", "—", "—", "—"] },
-      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "TERRAZA", "SALÓN 2"] },
-      { nombre: "Jayro", dias: ["CAJA", "—", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
-      { nombre: "Sebastian", dias: ["—", "CAJA", "—", "—", "—", "—", "—"] },
+      { nombre: "Jhafat", dias: ["SALÓN", "TERRAZA", "SALÓN", "—", "SALÓN", "TERRAZA", "SALÓN 1"] },
+      { nombre: "Darwin", dias: ["TERRAZA", "SALÓN", "TERRAZA", "SALÓN", "TERRAZA", "SALÓN 2", "TERRAZA"] },
+      { nombre: "Carlos", dias: ["—", "—", "—", "TERRAZA", "—", "—", "—"] },
+      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "SALÓN 1", "SALÓN 2"] },
+      { nombre: "Meche", dias: ["CAJA", "—", "—", "—", "—", "—", "—"] },
+      { nombre: "Jayro", dias: ["—", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
     ],
     P2: [
-      { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "—", "2.º PISO", "1.ER PISO", "TERRAZA", "2.º PISO"] },
-      { nombre: "Jeancarlos", dias: ["1.ER PISO", "—", "—", "TERRAZA", "—", "2.º PISO", "—"] },
-      { nombre: "Diego", dias: ["2.º PISO", "TERRAZA", "1.ER PISO", "—", "2.º PISO", "1.ER PISO", "TERRAZA"] },
-      { nombre: "Carlos", dias: ["—", "2.º PISO", "—", "—", "—", "—", "1.ER PISO"] },
-      { nombre: "Jack", dias: ["—", "—", "2.º PISO", "—", "—", "—", "—"] },
-      { nombre: "Allisson", dias: ["—", "—", "—", "1.ER PISO", "TERRAZA", "—", "—"] },
-      { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "TERRAZA", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO"] },
-      { nombre: "Sebastian", dias: ["CAJA", "—", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO", "1.ER PISO (PT)"] },
+      { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "—", "2.º PISO", "TERRAZA", "1.ER PISO", "2.º PISO"] },
+      { nombre: "Jeancarlos", dias: ["1.ER PISO", "—", "—", "—", "—", "—", "1.ER PISO"] },
+      { nombre: "Allisson", dias: ["2.º PISO", "TERRAZA", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "—", "—"] },
+      { nombre: "Carlos", dias: ["—", "2.º PISO", "TERRAZA", "—", "1.ER PISO", "2.º PISO", "TERRAZA"] },
+      { nombre: "Jhakelin", dias: ["—", "—", "1.ER PISO", "TERRAZA", "2.º PISO", "TERRAZA", "—"] },
+      { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "2.º PISO", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO"] },
+      { nombre: "André", dias: ["—", "—", "—", "1.ER PISO", "—", "—", "2.º PISO (apoyo)"] },
       { nombre: "Jhesli", dias: ["1.ER PISO (PT)", "—", "—", "—", "—", "APOYO (HOST)", "APOYO (HOST)"] },
-      { nombre: "Angela", dias: ["—", "—", "—", "—", "—", "—", "2.º PISO (apoyo)"] },
-      { nombre: "Celeste", dias: ["—", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
+      { nombre: "Sebastian", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
+    ],
+    // TURNO NOCHE del Picantito 2 (4:00 pm a 11:30 pm)
+    P2N: [
+      { nombre: "Anderson", dias: ["SALÓN", "2.º PISO", "TERRAZA", "SALÓN", "—", "—", "—"] },
+      { nombre: "Sebastian", dias: ["TERRAZA", "—", "—", "—", "—", "—", "CAJA"] },
+      { nombre: "Oscar", dias: ["—", "TERRAZA", "—", "2.º PISO", "SALÓN", "2.º PISO", "TERRAZA"] },
+      { nombre: "Jeancarlos", dias: ["—", "SALÓN", "2.º PISO", "TERRAZA", "—", "TERRAZA", "—"] },
+      { nombre: "Allisson", dias: ["—", "—", "SALÓN", "—", "TERRAZA", "SALÓN", "2.º PISO"] },
+      { nombre: "Carlos", dias: ["—", "—", "—", "—", "2.º PISO", "—", "—"] },
+      { nombre: "Jhakelin", dias: ["—", "—", "—", "—", "—", "—", "SALÓN"] },
+      { nombre: "Beatriz", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "—"] },
     ],
   },
 
@@ -47,6 +56,10 @@ window.DATA = {
     {"local": "Picantito 2", "zona": "3.ER PISO", "code": "P3", "cuando": "Sábado y domingo", "atiende": "Salón del 3.er piso", "resp": "Prepara, atiende y cierra el 3.er piso (solo fines de semana).", "minLV": 0.0, "minSD": 1.0},
     {"local": "Picantito 2", "zona": "APOYO (HOST)", "code": "HST", "cuando": "Sábado y domingo", "atiende": "Entrada, terraza y 1.er piso", "resp": "Recibe a los clientes y apoya en terraza y 1.er piso.", "minLV": 0.0, "minSD": 1.0},
     {"local": "Picantito 2", "zona": "CAJA", "code": "CAJ", "cuando": "Todos los días", "atiende": "Caja", "resp": "Factura y deja la caja limpia.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "TERRAZA", "code": "NTER", "cuando": "Todos los días", "atiende": "Terraza y parqueo · turno noche 4:00 pm – 11:30 pm", "resp": "Atiende la terraza en la noche y al cierre guarda todo el mobiliario. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "SALÓN", "code": "NSAL", "cuando": "Todos los días", "atiende": "Salón del 1.er piso · turno noche 4:00 pm – 11:30 pm", "resp": "Atiende el salón en la noche y lo deja cerrado: equipos y luces apagados. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "2.º PISO", "code": "NP2", "cuando": "Todos los días", "atiende": "2.º piso; cierra también el 3.er y 4.º piso · turno noche 4:00 pm – 11:30 pm", "resp": "Atiende el 2.º piso, cierra el 3.er y 4.º piso y las rejas. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "CAJA", "code": "NCAJ", "cuando": "Todos los días", "atiende": "Caja · turno noche", "resp": "Factura y deja la caja limpia al cierre del día.", "minLV": 1.0, "minSD": 1.0},
   ],
 
   // CATÁLOGO de tareas. mom: APERTURA | CIERRE · aplica: Todos | L-V | S-D | Viernes · foto: Sí | No
@@ -138,5 +151,33 @@ window.DATA = {
     {"code": "CAJ-A01", "local": "Picantito 2", "zona": "CAJA", "mom": "APERTURA", "aplica": "Todos", "tipo": "Equipos", "tarea": "Colocar a cargar tablets, POS y radios", "std": "Apenas llegas: todos los equipos conectados a su cargador. Antes de abrir: tablets y POS al 100 %, POS con papel y radios probadas.", "mat": "Cargadores, rollos de papel", "foto": "No", "nota": "Se hace AL LLEGAR"},
     {"code": "CAJ-C01", "local": "Picantito 2", "zona": "CAJA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Limpiar y ordenar la zona de caja", "std": "Barrer y trapear el piso de caja. Mostrador limpio, sin papeles sueltos; cables y equipos ordenados.", "mat": "Escoba, trapeador, trapo", "foto": "Sí"},
     {"code": "CAJ-C02", "local": "Picantito 2", "zona": "CAJA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Vidrios", "tarea": "Limpiar luna de la caja (dentro y fuera)", "std": "Con limpiavidrios, de arriba hacia abajo, por ambos lados. Sin marcas de manos ni manchas.", "mat": "Limpiavidrios, paño", "foto": "Sí"},
+    {"code": "NTER-C01", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Exterior", "tarea": "Barrer césped y parqueo", "std": "Sin basura, hojas ni colillas en el césped ni en el parqueo.", "mat": "Escoba, recogedor", "foto": "Sí"},
+    {"code": "NTER-C02", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Mesas y sillas", "tarea": "Limpiar las mesas", "std": "Todas las mesas limpias con trapo limpio antes de guardarlas.", "mat": "Trapo limpio", "foto": "No"},
+    {"code": "NTER-C03", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Exterior", "tarea": "Meter sillas, mesas y sombrillas", "std": "Todo el mobiliario de terraza guardado y ordenado. Sombrillas cerradas.", "mat": "—", "foto": "Sí"},
+    {"code": "NTER-C04", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Exterior", "tarea": "Revisar los maceteros", "std": "Sin basura, vasos ni colillas dentro de los maceteros.", "mat": "—", "foto": "No"},
+    {"code": "NTER-C05", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Basura", "tarea": "Limpiar el tacho y sacar la bolsa", "std": "Bolsa fuera, tacho limpio y con bolsa nueva.", "mat": "Trapo, bolsas", "foto": "No"},
+    {"code": "NTER-R01", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Menaje", "tarea": "Lavar azafates", "std": "Todos los azafates lavados, secos y apilados.", "mat": "Detergente, esponja", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NTER-R02", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Útiles", "tarea": "Limpiar trapos", "std": "Trapos de mesa remojados con detergente y lejía; trapos de vasos lavados y secando.", "mat": "Detergente, lejía, balde", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NTER-R03", "local": "Picantito 2 · Noche", "zona": "TERRAZA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Útiles", "tarea": "Limpiar elementos de limpieza", "std": "Escobas, trapeador y recogedor escobillados, enjuagados y escurriendo. Se hace AL FINAL.", "mat": "Detergente, escobilla", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NSAL-C01", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Pisos", "tarea": "Barrer y trapear", "std": "Barrer primero y luego trapear, también debajo de las mesas y en esquinas.", "mat": "Escoba, trapeador, balde", "foto": "Sí"},
+    {"code": "NSAL-C02", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Mesas y sillas", "tarea": "Limpiar mesas", "std": "Mesas limpias con trapo limpio, sin migas ni manchas.", "mat": "Trapo limpio", "foto": "No"},
+    {"code": "NSAL-C03", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Mesas y sillas", "tarea": "Subir sillas", "std": "Todas las sillas sobre las mesas para dejar el piso libre.", "mat": "—", "foto": "Sí"},
+    {"code": "NSAL-C04", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Baños", "tarea": "Limpiar baños y sacar la basura", "std": "Puertas, wáter por dentro y fuera, lavamanos sin sarro, lunas con limpiavidrios. Piso barrido, trapeado y SECO. Basura fuera y bolsa nueva.", "mat": "Útiles de baño, bolsas", "foto": "Sí"},
+    {"code": "NSAL-C05", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Equipos", "tarea": "Apagar refris, televisores y aire acondicionado", "std": "Todos los equipos del salón apagados antes de salir.", "mat": "—", "foto": "No"},
+    {"code": "NSAL-C06", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Equipos", "tarea": "Apagar luces", "std": "Ninguna luz encendida en el salón.", "mat": "—", "foto": "No"},
+    {"code": "NSAL-R01", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Abastecer estación y refris", "std": "Estación repuesta (servilletas, cubiertos, salsas, vasos) y refris llenos para mañana.", "mat": "—", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NSAL-R02", "local": "Picantito 2 · Noche", "zona": "SALÓN", "mom": "CIERRE", "aplica": "Todos", "tipo": "Menaje", "tarea": "Limpiar cartas", "std": "Cartas sin manchas ni grasa, ordenadas en su lugar.", "mat": "Trapo, desinfectante", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NP2-C01", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Cerrar 3.er y 4.º piso", "std": "Revisar que no quede nadie, luces apagadas y puertas cerradas.", "mat": "—", "foto": "No"},
+    {"code": "NP2-C02", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Pisos", "tarea": "Barrer y trapear", "std": "Barrer primero y luego trapear.", "mat": "Escoba, trapeador, balde", "foto": "Sí"},
+    {"code": "NP2-C03", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Mesas y sillas", "tarea": "Subir sillas", "std": "Todas las sillas sobre las mesas.", "mat": "—", "foto": "No"},
+    {"code": "NP2-C04", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Baños", "tarea": "Limpiar baños y sacar la basura", "std": "Puertas, wáter por dentro y fuera, lavamanos sin sarro, lunas con limpiavidrios. Piso barrido, trapeado y SECO. Basura fuera y bolsa nueva.", "mat": "Útiles de baño, bolsas", "foto": "Sí"},
+    {"code": "NP2-C05", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Dejar la estación ordenada", "std": "Estación vacía de residuos, limpia y ordenada.", "mat": "Trapo, desinfectante", "foto": "Sí"},
+    {"code": "NP2-C06", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Equipos", "tarea": "Apagar refri y luces", "std": "Refri y luces del piso apagados.", "mat": "—", "foto": "No"},
+    {"code": "NP2-C07", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Cerrar las rejas", "std": "Rejas cerradas con candado.", "mat": "—", "foto": "No"},
+    {"code": "NP2-R01", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Limpiar decoración de interior", "std": "Cuadros, plantas y adornos sin polvo.", "mat": "Paño seco", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NP2-R02", "local": "Picantito 2 · Noche", "zona": "2.º PISO", "mom": "CIERRE", "aplica": "Todos", "tipo": "Vidrios", "tarea": "Limpiar escaleras y mamparas", "std": "Escaleras barridas y trapeadas; mamparas sin marcas de manos.", "mat": "Escoba, trapeador, limpiavidrios", "foto": "No", "nota": "Deber rotativo: desde las 11:00 pm"},
+    {"code": "NCAJ-C01", "local": "Picantito 2 · Noche", "zona": "CAJA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Servicio", "tarea": "Limpiar y ordenar la zona de caja", "std": "Barrer y trapear el piso de caja. Mostrador limpio, sin papeles sueltos; cables y equipos ordenados.", "mat": "Escoba, trapeador, trapo", "foto": "Sí"},
+    {"code": "NCAJ-C02", "local": "Picantito 2 · Noche", "zona": "CAJA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Vidrios", "tarea": "Limpiar luna de la caja (dentro y fuera)", "std": "Con limpiavidrios, de arriba hacia abajo, por ambos lados.", "mat": "Limpiavidrios, paño", "foto": "No"},
+    {"code": "NCAJ-C03", "local": "Picantito 2 · Noche", "zona": "CAJA", "mom": "CIERRE", "aplica": "Todos", "tipo": "Equipos", "tarea": "Dejar a cargar tablets, POS y radios", "std": "Todos los equipos conectados para el turno de mañana.", "mat": "Cargadores", "foto": "No"},
   ],
 };
