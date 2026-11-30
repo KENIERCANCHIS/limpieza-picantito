@@ -19,17 +19,17 @@ window.DATA = {
     ],
     P2: [
       { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "—", "2.º PISO", "1.ER PISO", "TERRAZA", "2.º PISO"] },
-      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "—", "TERRAZA", "2.º PISO", "1.ER PISO", "—"] },
+      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "—", "TERRAZA", "2.º PISO", "1.ER PISO", "TERRAZA"] },
       { nombre: "Andrés", dias: ["2.º PISO", "—", "—", "1.ER PISO", "—", "—", "—"] },
       { nombre: "Jeancarlos", dias: ["—", "TERRAZA", "—", "—", "—", "—", "1.ER PISO"] },
       { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "TERRAZA", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO"] },
-      { nombre: "Nuevo", dias: ["—", "—", "1.ER PISO", "—", "—", "2.º PISO", "TERRAZA"] },
+      { nombre: "Nuevo", dias: ["—", "—", "1.ER PISO", "—", "—", "2.º PISO", "—"] },
       { nombre: "Jack", dias: ["—", "—", "2.º PISO", "—", "TERRAZA", "—", "2.º PISO (apoyo)"] },
       { nombre: "Jhesli", dias: ["1.ER PISO (PT)", "—", "—", "—", "—", "APOYO (HOST)", "APOYO (HOST)"] },
       { nombre: "Allisson", dias: ["—", "—", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "—", "—"] },
       { nombre: "Sebastian", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
     ],
-    // TURNO NOCHE del Picantito 2
+    // TURNO NOCHE del Picantito 2 (3:50 pm – 12:30 am; cierre avanzado a las 11:30 pm)
     P2N: [
       { nombre: "Anderson", dias: ["TERRAZA", "SALÓN", "2.º PISO", "TERRAZA", "—", "—", "—"] },
       { nombre: "Allisson", dias: ["SALÓN", "—", "TERRAZA", "—", "SALÓN", "2.º PISO", "TERRAZA"] },
@@ -37,9 +37,9 @@ window.DATA = {
       { nombre: "Oscar", dias: ["—", "2.º PISO", "—", "SALÓN", "TERRAZA", "SALÓN", "2.º PISO"] },
       { nombre: "Jeancarlos", dias: ["—", "—", "SALÓN", "2.º PISO", "—", "TERRAZA", "—"] },
       { nombre: "Carlos", dias: ["—", "—", "—", "—", "2.º PISO", "—", "—"] },
-      { nombre: "Jhakelin", dias: ["—", "—", "—", "—", "—", "—", "SALÓN"] },
-      { nombre: "Beatriz", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "—"] },
-      { nombre: "Sebastian", dias: ["—", "—", "—", "—", "—", "—", "CAJA"] },
+      { nombre: "Nuevo", dias: ["—", "—", "—", "—", "—", "—", "SALÓN"] },
+      { nombre: "Beatriz", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "—", "CAJA"] },
+      { nombre: "Sebastian", dias: ["—", "—", "—", "—", "—", "CAJA", "—"] },
     ],
   },
 
@@ -58,9 +58,9 @@ window.DATA = {
     {"local": "Picantito 2", "zona": "3.ER PISO", "code": "P3", "cuando": "Sábado y domingo", "atiende": "Salón del 3.er piso", "resp": "Prepara, atiende y cierra el 3.er piso (solo fines de semana).", "minLV": 0.0, "minSD": 1.0},
     {"local": "Picantito 2", "zona": "APOYO (HOST)", "code": "HST", "cuando": "Sábado y domingo", "atiende": "Entrada, terraza y 1.er piso", "resp": "Recibe a los clientes y apoya en terraza y 1.er piso.", "minLV": 0.0, "minSD": 1.0},
     {"local": "Picantito 2", "zona": "CAJA", "code": "CAJ", "cuando": "Todos los días", "atiende": "Caja", "resp": "Factura y deja la caja limpia.", "minLV": 1.0, "minSD": 1.0},
-    {"local": "Picantito 2 · Noche", "zona": "TERRAZA", "code": "NTER", "cuando": "Todos los días", "atiende": "Terraza y parqueo · turno noche 4:00 pm – 11:30 pm", "resp": "Atiende la terraza en la noche y al cierre guarda todo el mobiliario. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
-    {"local": "Picantito 2 · Noche", "zona": "SALÓN", "code": "NSAL", "cuando": "Todos los días", "atiende": "Salón del 1.er piso · turno noche 4:00 pm – 11:30 pm", "resp": "Atiende el salón en la noche y lo deja cerrado: equipos y luces apagados. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
-    {"local": "Picantito 2 · Noche", "zona": "2.º PISO", "code": "NP2", "cuando": "Todos los días", "atiende": "2.º piso; cierra también el 3.er y 4.º piso · turno noche 4:00 pm – 11:30 pm", "resp": "Atiende el 2.º piso, cierra el 3.er y 4.º piso y las rejas. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "TERRAZA", "code": "NTER", "cuando": "Todos los días", "atiende": "Terraza y parqueo · turno noche 3:50 pm – 12:30 am (cierre avanzado a las 11:30 pm)", "resp": "Atiende la terraza en la noche y al cierre guarda todo el mobiliario. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "SALÓN", "code": "NSAL", "cuando": "Todos los días", "atiende": "Salón del 1.er piso · turno noche 3:50 pm – 12:30 am (cierre avanzado a las 11:30 pm)", "resp": "Atiende el salón en la noche y lo deja cerrado: equipos y luces apagados. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
+    {"local": "Picantito 2 · Noche", "zona": "2.º PISO", "code": "NP2", "cuando": "Todos los días", "atiende": "2.º piso; cierra también el 3.er y 4.º piso · turno noche 3:50 pm – 12:30 am (cierre avanzado a las 11:30 pm)", "resp": "Atiende el 2.º piso, cierra el 3.er y 4.º piso y las rejas. Desde las 11:00 pm hace también sus deberes rotativos.", "minLV": 1.0, "minSD": 1.0},
     {"local": "Picantito 2 · Noche", "zona": "CAJA", "code": "NCAJ", "cuando": "Todos los días", "atiende": "Caja · turno noche", "resp": "Factura y deja la caja limpia al cierre del día.", "minLV": 1.0, "minSD": 1.0},
   ],
 
