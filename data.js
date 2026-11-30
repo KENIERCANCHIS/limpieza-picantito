@@ -5,39 +5,41 @@
    ===================================================================== */
 window.DATA = {
   // Fecha del lunes de la semana del rol (AAAA-MM-DD)
-  lunes: "2026-11-23",
+  lunes: "2026-11-30",
 
   // ROL: nombre y zona de lunes a domingo
   rol: {
     P1: [
-      { nombre: "Jhafat", dias: ["SALÓN", "TERRAZA", "SALÓN", "—", "SALÓN", "TERRAZA", "SALÓN 1"] },
-      { nombre: "Darwin", dias: ["TERRAZA", "SALÓN", "TERRAZA", "SALÓN", "TERRAZA", "SALÓN 2", "TERRAZA"] },
-      { nombre: "Carlos", dias: ["—", "—", "—", "TERRAZA", "—", "—", "—"] },
-      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "SALÓN 1", "SALÓN 2"] },
+      { nombre: "Marcela", dias: ["SALÓN", "TERRAZA", "SALÓN", "—", "SALÓN", "TERRAZA", "SALÓN 2"] },
+      { nombre: "Jeancarlos", dias: ["TERRAZA", "—", "—", "TERRAZA", "—", "—", "—"] },
+      { nombre: "Carlos", dias: ["—", "SALÓN", "TERRAZA", "SALÓN", "TERRAZA", "SALÓN 1", "TERRAZA"] },
+      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "SALÓN 2", "SALÓN 1"] },
       { nombre: "Meche", dias: ["CAJA", "—", "—", "—", "—", "—", "—"] },
       { nombre: "Jayro", dias: ["—", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
     ],
     P2: [
-      { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "—", "2.º PISO", "TERRAZA", "1.ER PISO", "2.º PISO"] },
-      { nombre: "Jeancarlos", dias: ["1.ER PISO", "—", "—", "—", "—", "—", "1.ER PISO"] },
-      { nombre: "Allisson", dias: ["2.º PISO", "TERRAZA", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "—", "—"] },
-      { nombre: "Carlos", dias: ["—", "2.º PISO", "TERRAZA", "—", "1.ER PISO", "2.º PISO", "TERRAZA"] },
-      { nombre: "Jhakelin", dias: ["—", "—", "1.ER PISO", "TERRAZA", "2.º PISO", "TERRAZA", "—"] },
-      { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "2.º PISO", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO"] },
-      { nombre: "André", dias: ["—", "—", "—", "1.ER PISO", "—", "—", "2.º PISO (apoyo)"] },
+      { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "—", "2.º PISO", "1.ER PISO", "TERRAZA", "2.º PISO"] },
+      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "—", "TERRAZA", "2.º PISO", "1.ER PISO", "—"] },
+      { nombre: "Andrés", dias: ["2.º PISO", "—", "—", "1.ER PISO", "—", "—", "—"] },
+      { nombre: "Jeancarlos", dias: ["—", "TERRAZA", "—", "—", "—", "—", "1.ER PISO"] },
+      { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "TERRAZA", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO"] },
+      { nombre: "Nuevo", dias: ["—", "—", "1.ER PISO", "—", "—", "2.º PISO", "TERRAZA"] },
+      { nombre: "Jack", dias: ["—", "—", "2.º PISO", "—", "TERRAZA", "—", "2.º PISO (apoyo)"] },
       { nombre: "Jhesli", dias: ["1.ER PISO (PT)", "—", "—", "—", "—", "APOYO (HOST)", "APOYO (HOST)"] },
+      { nombre: "Allisson", dias: ["—", "—", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "—", "—"] },
       { nombre: "Sebastian", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
     ],
-    // TURNO NOCHE del Picantito 2 (4:00 pm a 11:30 pm)
+    // TURNO NOCHE del Picantito 2
     P2N: [
-      { nombre: "Anderson", dias: ["SALÓN", "2.º PISO", "TERRAZA", "SALÓN", "—", "—", "—"] },
-      { nombre: "Sebastian", dias: ["TERRAZA", "—", "—", "—", "—", "—", "CAJA"] },
-      { nombre: "Oscar", dias: ["—", "TERRAZA", "—", "2.º PISO", "SALÓN", "2.º PISO", "TERRAZA"] },
-      { nombre: "Jeancarlos", dias: ["—", "SALÓN", "2.º PISO", "TERRAZA", "—", "TERRAZA", "—"] },
-      { nombre: "Allisson", dias: ["—", "—", "SALÓN", "—", "TERRAZA", "SALÓN", "2.º PISO"] },
+      { nombre: "Anderson", dias: ["TERRAZA", "SALÓN", "2.º PISO", "TERRAZA", "—", "—", "—"] },
+      { nombre: "Allisson", dias: ["SALÓN", "—", "TERRAZA", "—", "SALÓN", "2.º PISO", "TERRAZA"] },
+      { nombre: "Yorgelis", dias: ["2.º PISO", "TERRAZA", "—", "—", "—", "—", "—"] },
+      { nombre: "Oscar", dias: ["—", "2.º PISO", "—", "SALÓN", "TERRAZA", "SALÓN", "2.º PISO"] },
+      { nombre: "Jeancarlos", dias: ["—", "—", "SALÓN", "2.º PISO", "—", "TERRAZA", "—"] },
       { nombre: "Carlos", dias: ["—", "—", "—", "—", "2.º PISO", "—", "—"] },
       { nombre: "Jhakelin", dias: ["—", "—", "—", "—", "—", "—", "SALÓN"] },
       { nombre: "Beatriz", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "—"] },
+      { nombre: "Sebastian", dias: ["—", "—", "—", "—", "—", "—", "CAJA"] },
     ],
   },
 
