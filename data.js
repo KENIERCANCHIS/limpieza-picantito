@@ -1,46 +1,65 @@
 /* =====================================================================
    DATOS DEL SISTEMA DE LIMPIEZA · EL PICANTITO
-   Cada semana solo cambia LUNES y las filas de ROL (P1, P2 y P2N = turno noche del P2).
+   Cada semana solo cambia LUNES, las filas de ROL y las notas de la semana (P1, P2 y P2N = turno noche del P2).
    Zona libre = "—". Las zonas deben escribirse igual que en ZONAS.
    ===================================================================== */
 window.DATA = {
   // Fecha del lunes de la semana del rol (AAAA-MM-DD)
-  lunes: "2026-11-30",
+  lunes: "2026-12-07",
 
   // ROL: nombre y zona de lunes a domingo
   rol: {
     P1: [
-      { nombre: "Marcela", dias: ["SALÓN", "TERRAZA", "SALÓN", "—", "SALÓN", "TERRAZA", "SALÓN 2"] },
-      { nombre: "Jeancarlos", dias: ["TERRAZA", "—", "—", "TERRAZA", "—", "—", "—"] },
-      { nombre: "Carlos", dias: ["—", "SALÓN", "TERRAZA", "SALÓN", "TERRAZA", "SALÓN 1", "TERRAZA"] },
-      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "SALÓN 2", "SALÓN 1"] },
+      { nombre: "Marcela", dias: ["SALÓN", "TERRAZA", "—", "TERRAZA", "SALÓN", "SALÓN 2", "SALÓN 1"] },
+      { nombre: "Jeancarlos", dias: ["TERRAZA", "—", "SALÓN", "—", "—", "—", "—"] },
+      { nombre: "Carlos", dias: ["—", "SALÓN", "TERRAZA", "SALÓN", "TERRAZA", "SALÓN 1", "SALÓN 2"] },
+      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "TERRAZA", "—"] },
       { nombre: "Meche", dias: ["CAJA", "—", "—", "—", "—", "—", "—"] },
-      { nombre: "Jayro", dias: ["—", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
+      { nombre: "Jayro", dias: ["—", "CAJA", "—", "CAJA", "CAJA", "CAJA", "CAJA"] },
+      { nombre: "Beatriz", dias: ["—", "—", "CAJA", "—", "—", "—", "—"] },
+      { nombre: "Yasumi", dias: ["—", "—", "—", "—", "SALÓN", "—", "TERRAZA"] },
     ],
     P2: [
       { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "—", "2.º PISO", "1.ER PISO", "TERRAZA", "2.º PISO"] },
-      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "—", "TERRAZA", "2.º PISO", "1.ER PISO", "TERRAZA"] },
-      { nombre: "Andrés", dias: ["2.º PISO", "—", "—", "1.ER PISO", "—", "—", "—"] },
-      { nombre: "Jeancarlos", dias: ["—", "TERRAZA", "—", "—", "—", "—", "1.ER PISO"] },
-      { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "TERRAZA", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "3.ER PISO"] },
-      { nombre: "Nuevo", dias: ["—", "—", "1.ER PISO", "—", "—", "2.º PISO", "—"] },
-      { nombre: "Jack", dias: ["—", "—", "2.º PISO", "—", "TERRAZA", "—", "2.º PISO (apoyo)"] },
+      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "—", "TERRAZA", "2.º PISO", "1.ER PISO", "2.º PISO (apoyo)"] },
+      { nombre: "Jeancarlos", dias: ["—", "TERRAZA", "—", "—", "—", "—", "TERRAZA"] },
+      { nombre: "Oscar", dias: ["—", "1.ER PISO (PT)", "TERRAZA", "1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO (PT)"] },
       { nombre: "Jhesli", dias: ["1.ER PISO (PT)", "—", "—", "—", "—", "APOYO (HOST)", "APOYO (HOST)"] },
-      { nombre: "Allisson", dias: ["—", "—", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "—", "—"] },
-      { nombre: "Sebastian", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
+      { nombre: "Allisson", dias: ["—", "—", "1.ER PISO (PT)", "—", "—", "—", "—"] },
+      { nombre: "Sebastian", dias: ["CAJA", "CAJA", "—", "CAJA", "CAJA", "CAJA", "CAJA"] },
+      { nombre: "Yasumi", dias: ["2.º PISO", "—", "2.º PISO", "1.ER PISO", "—", "3.ER PISO", "—"] },
+      { nombre: "Maria", dias: ["1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO", "2.º PISO (apoyo)", "3.ER PISO"] },
+      { nombre: "Rosario", dias: ["—", "1.ER PISO", "1.ER PISO", "1.ER PISO", "TERRAZA", "—", "—"] },
+      { nombre: "Jayro", dias: ["—", "—", "CAJA", "—", "—", "—", "—"] },
+      { nombre: "Mariebis", dias: ["—", "—", "—", "—", "—", "2.º PISO", "1.ER PISO"] },
     ],
     // TURNO NOCHE del Picantito 2 (3:50 pm – 12:30 am; cierre avanzado a las 11:30 pm)
     P2N: [
-      { nombre: "Anderson", dias: ["TERRAZA", "SALÓN", "2.º PISO", "TERRAZA", "—", "—", "—"] },
-      { nombre: "Allisson", dias: ["SALÓN", "—", "TERRAZA", "—", "SALÓN", "2.º PISO", "TERRAZA"] },
+      { nombre: "Anderson", dias: ["TERRAZA", "SALÓN", "2.º PISO", "—", "TERRAZA", "—", "2.º PISO"] },
+      { nombre: "Allisson", dias: ["SALÓN", "—", "TERRAZA", "SALÓN", "2.º PISO", "SALÓN", "TERRAZA"] },
       { nombre: "Yorgelis", dias: ["2.º PISO", "TERRAZA", "—", "—", "—", "—", "—"] },
-      { nombre: "Oscar", dias: ["—", "2.º PISO", "—", "SALÓN", "TERRAZA", "SALÓN", "2.º PISO"] },
+      { nombre: "Oscar", dias: ["—", "2.º PISO", "—", "TERRAZA", "SALÓN", "2.º PISO", "SALÓN"] },
       { nombre: "Jeancarlos", dias: ["—", "—", "SALÓN", "2.º PISO", "—", "TERRAZA", "—"] },
-      { nombre: "Carlos", dias: ["—", "—", "—", "—", "2.º PISO", "—", "—"] },
-      { nombre: "Nuevo", dias: ["—", "—", "—", "—", "—", "—", "SALÓN"] },
       { nombre: "Beatriz", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "—", "CAJA"] },
-      { nombre: "Sebastian", dias: ["—", "—", "—", "—", "—", "CAJA", "—"] },
+      { nombre: "Jayro", dias: ["—", "—", "—", "—", "—", "CAJA", "—"] },
     ],
+  },
+
+  notasRol: {
+    P1: ["Limpieza profunda y capacitación (4:30 p. m.).", "", "Capacitación (4:30 p. m.).", "", "Limpieza profunda en Picantito 2.", "Rosario (fila de capacitaciones y limpieza profunda). Jayro: regado de jardín.", "Rosario (fila de capacitaciones y limpieza profunda)."],
+    P2: ["Limpieza profunda y capacitación (4:30 p. m.).", "", "Capacitación (4:30 p. m.). Jayro: regado de jardín.", "", "Limpieza profunda.", "", ""],
+  },
+
+  // Una zona por turno se encarga al cierre, siguiendo el orden indicado.
+  tachoBotellas: {
+    P2: ["TERRAZA", "1.ER PISO", "2.º PISO"],
+    P2N: ["SALÓN", "2.º PISO", "TERRAZA"],
+    tarea: {
+      code: "ROT-TACHO-BOTELLAS", mom: "CIERRE", tipo: "Basura",
+      tarea: "Limpieza de tacho de botellas",
+      std: "Vacía el tacho en un saco o bolsa de basura y lava el tacho por dentro y por fuera.",
+      mat: "Saco o bolsa de basura", foto: "No",
+    },
   },
 
   // ZONAS de cada local (minLV / minSD = personas mínimas lunes-viernes / sábado-domingo)

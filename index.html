@@ -301,7 +301,7 @@ details.q p{margin:0;padding:0 14px 14px 54px;color:var(--ok);font-weight:700;fo
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Elegir local y nombre" hidden><div class="grab"></div><div class="inner" id="sheet-body"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=202611291300"></script>
+<script src="data.js?v=20261207"></script>
 <script>
 (() => {
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -339,6 +339,14 @@ const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(
 function tasksFor(l,z,d){
   let list=DATA.catalogo.filter(t=>t.local===LOCALS[l]&&t.zona===z&&applies(t.aplica,d)).map(t=>({...t}));
   const notes=[];
+  const rotacion=DATA.tachoBotellas?.[l];
+  if(rotacion){
+    const dia=Date.UTC(ly,lm-1,ld+d)/86400000;
+    const inicio=dia%rotacion.length;
+    const zonaRotativa=rotacion.map((_,i)=>rotacion[(inicio+i)%rotacion.length])
+      .find(zona=>whoIn(l,zona,d).length);
+    if(z===zonaRotativa)list.push({...DATA.tachoBotellas.tarea,extra:"Tarea rotativa"});
+  }
   if(l==="P2"&&z==="1.ER PISO"&&!whoIn(l,"1.ER PISO (PT)",d).length){
     list=list.concat(DATA.catalogo.filter(t=>t.local===LOCALS[l]&&t.zona==="1.ER PISO (PT)"&&t.mom==="CIERRE"&&applies(t.aplica,d)).map(t=>({...t,extra:"Cubres al part time"})));
     notes.push("Hoy no hay part time: también haces el cierre del 1.er piso (PT). Ya está sumado a tu lista.");
@@ -481,12 +489,14 @@ function renderHoy(){
 /* ---------- ROL ---------- */
 function renderRol(){
   const v=document.getElementById("v-rol"),l=S.rolLocal;
+  const notas=(DATA.notasRol?.[l]||[]).flatMap((nota,i)=>nota?[DAYS[i]+" "+ddmm(weekDates[i])+" · "+nota]:[]);
   v.innerHTML=`<div class="page-h"><h2>Rol de la semana</h2><p>Del ${ddmm(weekDates[0])} al ${ddmm(weekDates[6])}. Busca tu nombre y el día. Lo repasamos en el briefing.</p></div>
   <div class="seg" role="group" aria-label="Local" style="justify-self:start">${Object.entries(LOCALS).map(([k,n])=>`<button type="button" data-rol="${k}" aria-pressed="${k===l}">${n}</button>`).join("")}</div>
   <div class="tbl-wrap"><table class="rol"><thead><tr><th class="nm">Colaborador</th>${DAYS.map((n,i)=>`<th class="${i===todayInWeek?"today":""}"><b>${DSHORT[i]}</b>${ddmm(weekDates[i])}</th>`).join("")}</tr></thead><tbody>
   ${roster(l).map(r=>`<tr><td class="nm">${esc(r.nombre)}</td>${r.dias.map((z,i)=>{const rep=i>0&&z!=="—"&&z===r.dias[i-1]&&!FIXED.includes(z);return `<td class="${i===todayInWeek?"today":""}">${z==="—"?'<span class="muted">—</span>':`<span class="zp${rep?" rep":""}" style="--zc:${zc(z)}"${rep?' title="Repite zona del día anterior"':""}>${esc(z)}</span>`}</td>`}).join("")}</tr>`).join("")}
   </tbody></table></div>
-  <div class="legend"><span><b class="bad-t">- - -</b> Borde rojo: repite la misma zona que el día anterior (no aplica a CAJA ni HOST).</span><span>Columna azul: hoy. Desliza la tabla hacia los lados.</span></div>`;
+  <div class="legend"><span><b class="bad-t">- - -</b> Borde rojo: repite la misma zona que el día anterior (no aplica a CAJA ni HOST).</span><span>Columna azul: hoy. Desliza la tabla hacia los lados.</span></div>
+  ${notas.length?`<ul class="legend" aria-label="Notas del horario">${notas.map(nota=>`<li>${esc(nota)}</li>`).join("")}</ul>`:""}`;
 }
 
 /* ---------- PRODUCTOS DEL DÍA ---------- */
