@@ -301,7 +301,7 @@ details.q p{margin:0;padding:0 14px 14px 54px;color:var(--ok);font-weight:700;fo
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Elegir local y nombre" hidden><div class="grab"></div><div class="inner" id="sheet-body"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261207"></script>
+<script src="data.js?v=20261214"></script>
 <script>
 (() => {
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -317,12 +317,18 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const initials=n=>String(n||"?").trim().slice(0,1).toUpperCase();
 const photo=(l,cls="",alt="")=>`<img class="${cls}" src="media/${PHOTO[l]}.webp" srcset="media/${PHOTO[l]}.webp 360w, media/${PHOTO[l]}@2x.webp 720w" sizes="(max-width:480px) 50vw, 240px" width="360" height="360" loading="lazy" decoding="async" alt="${esc(alt)}">`;
 
-const [ly,lm,ld]=DATA.lunes.split("-").map(Number);
-const weekDates=DAYS.map((_,i)=>new Date(ly,lm-1,ld+i));
+const fechasSemana=lunes=>{
+  const [año,mes,dia]=lunes.split("-").map(Number);
+  return DAYS.map((_,i)=>new Date(año,mes-1,dia+i));
+};
+const weekDates=fechasSemana(DATA.lunes);
+const fechasPorLocal=Object.fromEntries(Object.entries(DATA.lunesPorLocal||{})
+  .map(([local,lunes])=>[local,fechasSemana(lunes)]));
+const fechasRol=local=>fechasPorLocal[local]||weekDates;
 const ddmm=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
 const isoD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const now=new Date();const todayIdx=(now.getDay()+6)%7;
-const todayInWeek=weekDates.findIndex(d=>isoD(d)===isoD(now));
+const indiceHoy=fechas=>fechas.findIndex(d=>isoD(d)===isoD(now));
 
 const store={get(k,d){try{const v=localStorage.getItem("pic:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("pic:"+k,JSON.stringify(v))}catch(e){}}};
 const S={local:store.get("local","P1"),day:todayIdx,name:null,other:"",hoyDay:todayIdx,mom:now.getHours()<15?"open":"close",q:"",photoOnly:false,pending:false,rolLocal:store.get("local","P1")};
@@ -341,7 +347,8 @@ function tasksFor(l,z,d){
   const notes=[];
   const rotacion=DATA.tachoBotellas?.[l];
   if(rotacion){
-    const dia=Date.UTC(ly,lm-1,ld+d)/86400000;
+    const fecha=fechasRol(l)[d];
+    const dia=Date.UTC(fecha.getFullYear(),fecha.getMonth(),fecha.getDate())/86400000;
     const inicio=dia%rotacion.length;
     const zonaRotativa=rotacion.map((_,i)=>rotacion[(inicio+i)%rotacion.length])
       .find(zona=>whoIn(l,zona,d).length);
@@ -357,7 +364,7 @@ function tasksFor(l,z,d){
   }
   return {open:list.filter(t=>t.mom==="APERTURA"),close:list.filter(t=>t.mom==="CIERRE"),notes};
 }
-const ckKey=(l,z,d)=>`ck:${isoD(weekDates[d])}:${l}:${z}`;
+const ckKey=(l,z,d)=>`ck:${isoD(fechasRol(l)[d])}:${l}:${z}`;
 const getCk=(l,z,d)=>store.get(ckKey(l,z,d),{});
 const setCk=(l,z,d,v)=>store.set(ckKey(l,z,d),v);
 const currentZone=()=>{const me=roster(S.local).find(r=>r.nombre===S.name);return S.other||(me?me.dias[S.day]:"—")};
@@ -372,6 +379,8 @@ const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t);
 
 /* ---------- comunes ---------- */
 function daysRow(sel,attr){
+  const weekDates=attr==="hday"?fechasRol():fechasRol(S.local);
+  const todayInWeek=indiceHoy(weekDates);
   return `<div class="days" role="group" aria-label="Día de la semana">${DAYS.map((n,i)=>{
     const off=attr==="day"&&S.name&&!S.other&&(roster(S.local).find(r=>r.nombre===S.name)||{dias:[]}).dias[i]==="—";
     return `<button type="button" class="day${off?" off":""}" data-${attr}="${i}" aria-pressed="${i===sel}" aria-label="${n} ${ddmm(weekDates[i])}${i===todayInWeek?" (hoy)":""}"><span class="c">${weekDates[i].getDate()}${i===todayInWeek?'<i class="t"></i>':""}</span>${DSHORT[i]}</button>`}).join("")}</div>`;
@@ -394,13 +403,13 @@ function renderMiZona(){
   h+=`<div class="search"><span class="field">${ic("search")}<input id="q" type="search" placeholder="Buscar tarea: baños, mesas, tachos…" value="${esc(S.q)}" autocomplete="off"></span><button type="button" class="sq" data-photo aria-pressed="${S.photoOnly}" aria-label="Mostrar solo tareas con foto">${ic("camera")}</button></div>`;
   h+=daysRow(d,"day");
   if(zone==="—"){
-    h+=`<div class="hero rest"><img class="masc" src="media/mascota.webp" width="240" height="186" alt=""><div class="in"><div class="k">${DAYS[d]} ${ddmm(weekDates[d])}</div><h2>Día libre</h2><div class="s">Según el rol no tienes zona este día. Si cubres a alguien, tomas su zona completa.</div></div></div>`+otherZone(l);
+    h+=`<div class="hero rest"><img class="masc" src="media/mascota.webp" width="240" height="186" alt=""><div class="in"><div class="k">${DAYS[d]} ${ddmm(fechasRol(l)[d])}</div><h2>Día libre</h2><div class="s">Según el rol no tienes zona este día. Si cubres a alguien, tomas su zona completa.</div></div></div>`+otherZone(l);
     v.innerHTML=h;return;
   }
   const info=zoneInfo(l,zone),T=tasksFor(l,zone,d),all=[...T.open,...T.close],ck=getCk(l,zone,d);
   const done=all.filter(t=>ck[t.code]).length,pct=all.length?Math.round(done/all.length*100):0;
   h+=`<div class="hero" style="--zc:${zc(zone)}">${photo(l,"ph","")}<div class="in">
-    <div class="k">${isMine?`${DAYS[d]} ${ddmm(weekDates[d])} · estás en`:`Viendo · ${esc(whoIn(l,zone,d).join(", ")||"sin asignar")}`}</div>
+    <div class="k">${isMine?`${DAYS[d]} ${ddmm(fechasRol(l)[d])} · estás en`:`Viendo · ${esc(whoIn(l,zone,d).join(", ")||"sin asignar")}`}</div>
     <h2>${esc(zone)}</h2><div class="s">${esc(info.atiende||"")}</div>
     <div class="ring"><span class="bar"><i style="width:${pct}%"></i></span><b>${done}/${all.length} listas</b></div></div></div>`;
   if(info.resp)h+=`<div class="note">${ic("info-circle")}<span>${esc(info.resp)}</span></div>`;
@@ -443,7 +452,7 @@ function otherZone(l){
 function reportMsg(l,z,d,T,ck){
   const c=a=>`${a.filter(t=>ck[t.code]).length}/${a.length}`;
   const pend=[...T.open,...T.close].filter(t=>!ck[t.code]).map(t=>"• "+splitTC(t.tarea).t);
-  return `🧹 ${LOCALS[l].toUpperCase()} – ${DAYS[d].toUpperCase()} ${ddmm(weekDates[d])}\n👤 ${(S.name||"").toUpperCase()} → ${z}\n🌅 Apertura: ${c(T.open)}\n🧹 Cierre: ${c(T.close)}`+(pend.length?`\n\nPendiente:\n${pend.join("\n")}`:"\n\n✅ Zona completa. Envío fotos 📸");
+  return `🧹 ${LOCALS[l].toUpperCase()} – ${DAYS[d].toUpperCase()} ${ddmm(fechasRol(l)[d])}\n👤 ${(S.name||"").toUpperCase()} → ${z}\n🌅 Apertura: ${c(T.open)}\n🧹 Cierre: ${c(T.close)}`+(pend.length?`\n\nPendiente:\n${pend.join("\n")}`:"\n\n✅ Zona completa. Envío fotos 📸");
 }
 function onboarding(){
   return `<div class="hello"><div class="avatar" aria-hidden="true"><img src="media/mascota.webp" width="240" height="186" alt=""></div><div class="txt"><div class="hi">Hola 👋</div><div class="nm">¿Quién eres?</div></div></div>`+pickerHTML();
@@ -470,6 +479,11 @@ function renderHoy(){
   const v=document.getElementById("v-hoy"),d=S.hoyDay;
   let h=`<div class="page-h"><h2>Tablero del día</h2><p>Para el briefing: quién está en cada zona, si falta alguien y el mensaje para el grupo.</p></div>`+daysRow(d,"hday");
   for(const l of Object.keys(LOCALS)){
+    const fechas=fechasRol(l);
+    if(isoD(fechas[d])!==isoD(weekDates[d])){
+      h+=`<div class="board"><div class="lhead"><h3>${LOCALS[l]}</h3><span class="st">Último rol: ${ddmm(fechas[0])} al ${ddmm(fechas[6])}</span></div></div>`;
+      continue;
+    }
     const we=d>=5,lines=[];let miss=0;
     const rows=zonesOf(l).map(z=>{
       const ppl=whoIn(l,z.zona,d),need=we?z.minSD:z.minLV,T=tasksFor(l,z.zona,d),all=[...T.open,...T.close];
@@ -478,7 +492,7 @@ function renderHoy(){
       else if(need>0){who=`<span class="bad-t">Falta personal</span>`;miss++}
       else who="No se usa hoy";
       return `<div class="brow${!ppl.length&&!need?" unused":""}" style="--zc:${zc(z.zona)}"><span class="zdot"></span><div style="min-width:0"><div class="zn">${esc(z.zona)}</div><div class="pp">${who}</div></div>${ppl.length?`<div class="nums"><span class="n o" title="Apertura">${ic("sunrise")}${T.open.length}</span><span class="n c" title="Cierre">${ic("moon-stars")}${T.close.length}</span><span class="n f" title="Fotos">${ic("camera")}${all.filter(t=>t.foto==="Sí").length}</span></div>`:"<span></span>"}</div>`}).join("");
-    const msg=`📋 ${LOCALS[l].toUpperCase()} – ${DAYS[d].toUpperCase()} ${ddmm(weekDates[d])}\n\n${lines.join("\n")}\n\nRevisa tus tareas en MI ZONA. 📸 Foto al terminar.`;
+    const msg=`📋 ${LOCALS[l].toUpperCase()} – ${DAYS[d].toUpperCase()} ${ddmm(fechasRol(l)[d])}\n\n${lines.join("\n")}\n\nRevisa tus tareas en MI ZONA. 📸 Foto al terminar.`;
     h+=`<div class="board"><div class="lhead">${photo(l,"",LOCALS[l])}<h3>${LOCALS[l]}</h3><span class="st${miss?" bad":""}">${miss?`${miss} zona${miss>1?"s":""} sin cubrir`:"Todo cubierto"}</span></div>${rows}
     <div class="board-foot" data-wrap data-msg="${esc(msg)}"><pre class="msg">${esc(msg)}</pre><div class="btn-row"><a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener">${ic("brand-whatsapp")}Enviar al grupo</a><button type="button" class="btn ghost" data-copy aria-label="Copiar mensaje">${ic("copy")}</button></div></div></div>`;
   }
@@ -489,6 +503,7 @@ function renderHoy(){
 /* ---------- ROL ---------- */
 function renderRol(){
   const v=document.getElementById("v-rol"),l=S.rolLocal;
+  const weekDates=fechasRol(l),todayInWeek=indiceHoy(weekDates);
   const notas=(DATA.notasRol?.[l]||[]).flatMap((nota,i)=>nota?[DAYS[i]+" "+ddmm(weekDates[i])+" · "+nota]:[]);
   v.innerHTML=`<div class="page-h"><h2>Rol de la semana</h2><p>Del ${ddmm(weekDates[0])} al ${ddmm(weekDates[6])}. Busca tu nombre y el día. Lo repasamos en el briefing.</p></div>
   <div class="seg" role="group" aria-label="Local" style="justify-self:start">${Object.entries(LOCALS).map(([k,n])=>`<button type="button" data-rol="${k}" aria-pressed="${k===l}">${n}</button>`).join("")}</div>
