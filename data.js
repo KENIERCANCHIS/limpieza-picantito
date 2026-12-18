@@ -6,20 +6,16 @@
 window.DATA = {
   // Fecha del lunes de la semana del rol (AAAA-MM-DD)
   lunes: "2026-12-14",
-  // Última semana disponible de los locales con un rol de otra fecha.
-  lunesPorLocal: {P1: "2026-12-07"},
 
   // ROL: nombre y zona de lunes a domingo
   rol: {
     P1: [
       { nombre: "Marcela", dias: ["SALÓN", "TERRAZA", "—", "TERRAZA", "SALÓN", "SALÓN 2", "SALÓN 1"] },
-      { nombre: "Jeancarlos", dias: ["TERRAZA", "—", "SALÓN", "—", "—", "—", "—"] },
-      { nombre: "Carlos", dias: ["—", "SALÓN", "TERRAZA", "SALÓN", "TERRAZA", "SALÓN 1", "SALÓN 2"] },
-      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "TERRAZA", "—"] },
-      { nombre: "Meche", dias: ["CAJA", "—", "—", "—", "—", "—", "—"] },
-      { nombre: "Jayro", dias: ["—", "CAJA", "—", "CAJA", "CAJA", "CAJA", "CAJA"] },
-      { nombre: "Beatriz", dias: ["—", "—", "CAJA", "—", "—", "—", "—"] },
-      { nombre: "Yasumi", dias: ["—", "—", "—", "—", "SALÓN", "—", "TERRAZA"] },
+      { nombre: "Jeancarlos", dias: ["TERRAZA", "—", "SALÓN", "—", "TERRAZA", "—", "—"] },
+      { nombre: "Jayro", dias: ["CAJA", "CAJA", "—", "CAJA", "CAJA", "CAJA", "CAJA"] },
+      { nombre: "Carlos", dias: ["—", "SALÓN", "TERRAZA", "SALÓN", "—", "SALÓN 1", "TERRAZA"] },
+      { nombre: "Cesia", dias: ["—", "—", "CAJA", "—", "—", "—", "—"] },
+      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "TERRAZA", "SALÓN 2"] },
     ],
     P2: [
       { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "2.º PISO", "1.ER PISO", "2.º PISO", "3.ER PISO", "2.º PISO (apoyo)"] },
@@ -46,7 +42,7 @@ window.DATA = {
   },
 
   notasRol: {
-    P1: ["Limpieza profunda y capacitación (4:30 p. m.).", "", "Capacitación (4:30 p. m.).", "", "Limpieza profunda en Picantito 2.", "Rosario (fila de capacitaciones y limpieza profunda). Jayro: regado de jardín.", "Rosario (fila de capacitaciones y limpieza profunda)."],
+    P1: ["Limpieza profunda y capacitación (4:30 p. m.).", "Jayro: regado de jardín.", "Capacitación (4:30 p. m.).", "", "Limpieza profunda en Picantito 2.", "Jayro: regado de jardín.", ""],
     P2: ["Limpieza profunda y capacitación (4:30 p. m.).", "", "Capacitación (4:30 p. m.).", "", "Limpieza profunda.", "", ""],
     P2N: ["", "", "", "El horario no indica personal para el turno noche.", "", "", ""],
   },
