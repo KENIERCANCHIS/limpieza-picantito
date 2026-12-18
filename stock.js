@@ -42,7 +42,7 @@
     setSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at });
   }
 
-  async function api(op, { day, review, draft, column, body, type } = {}) {
+  async function api(op, { day, review, draft, body, type } = {}) {
     if (session?.expires_at <= Date.now() / 1000 + 30) {
       await signIn("refresh_token", { refresh_token: session.refresh_token });
     }
@@ -50,7 +50,6 @@
     if (day) query.set("day", day);
     if (review) query.set("review", "1");
     if (draft) query.set("draft", draft);
-    if (column) query.set("column", column);
     const headers = { apikey: config.publishableKey, Authorization: "Bearer " + session?.access_token };
     if (type) headers["Content-Type"] = type;
     const res = await fetch(config.url + "/functions/v1/stock?" + query, {
@@ -129,9 +128,6 @@
   function uploadForm() {
     return '<form class="stock-panel" data-stock-upload><h3>Cargar foto de cocina</h3>' +
       '<p>Adjunta la misma foto que enviaste al grupo de WhatsApp.</p>' +
-      '<label>¿Dónde se anotó el stock? <select name="column" required>' +
-      '<option value="">Elige una opción</option><option value="observaciones">Columna Obser.</option>' +
-      '<option value="inicio">Columna Inicio</option><option value="variable">Varía según el producto</option></select></label>' +
       '<label>Foto del inventario <input name="photo" type="file" accept="image/*" required></label>' +
       '<button type="submit" class="btn">Leer foto y enviar a revisión</button></form>';
   }
@@ -226,7 +222,7 @@
       protect(async () => {
         status("Leyendo la foto. Esto puede tardar unos segundos…");
         const photo = await jpeg(upload.elements.photo.files[0]);
-        const result = await api("upload", { day: selected, column: upload.elements.column.value, body: photo, type: "image/jpeg" });
+        const result = await api("upload", { day: selected, body: photo, type: "image/jpeg" });
         await open(selected, result.count ? "Foto recibida. " + result.count + " productos pendientes de revisión." :
           "Foto recibida. El encargado completará la lectura.");
       }, event.submitter);

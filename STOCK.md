@@ -2,13 +2,13 @@
 
 Cocina comparte en WhatsApp el enlace `?stock=cocina#productos`. El grupo puede seguir recibiendo la foto. La persona que carga el stock abre el enlace, inicia sesión, elige la fecha de servicio y adjunta esa misma foto.
 
-- **Cocina** carga una foto para hoy o mañana. El formulario propone mañana y permite indicar si el saldo está en Inicio, Obser. o varía por producto.
+- **Cocina** carga una foto para hoy o mañana. El formulario propone mañana.
 - **Encargado** abre `?stock=encargado#productos`, selecciona la fecha, compara la foto con el borrador y publica. Si falla la lectura, puede transcribir la foto en el editor. Una nueva foto permite corregir una lista ya publicada.
 - **Mesero** abre `#productos` y ve solo el stock confirmado del día de Lima. Cada persona usa una cuenta asignada a su rol.
 
 Las fotos se guardan en un depósito privado. Una foto nueva reemplaza el borrador pendiente de su fecha. El stock confirmado sigue visible hasta que el encargado aprueba la nueva versión. La pestaña de consulta incluye una actualización manual y muestra la hora de publicación.
 
-En el requerimiento de Picantito 2, el encabezado P2 identifica el local. El lector mantiene separadas las columnas Inicio y Obser. y también busca productos anotados al pie. Las rayas, los vistos, los tachones y las unidades ambiguas quedan pendientes de revisión.
+En el requerimiento de Picantito 2, el encabezado P2 identifica el local. **Obser.** indica el saldo de cierre y una raya horizontal indica agotado. En Langostinos, si hay un aspa y una cantidad legible en Inicio, el borrador conserva esa cantidad y pide confirmarla. Las celdas vacías y los tachones quedan pendientes. El sistema también lee productos añadidos al pie y normaliza unidades como Blss y porc.
 
 ## Activación
 
