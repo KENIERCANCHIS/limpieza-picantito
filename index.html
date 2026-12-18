@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="media/icon-192.png">
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="stock.css?v=1">
 <link rel="preload" as="image" href="media/logo-sm.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,6 +303,8 @@ details.q p{margin:0;padding:0 14px 14px 54px;color:var(--ok);font-weight:700;fo
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js?v=20261214-2"></script>
+<script src="stock-config.js?v=1"></script>
+<script src="stock.js?v=1"></script>
 <script>
 (() => {
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -515,10 +518,10 @@ function renderRol(){
 }
 
 /* ---------- PRODUCTOS DEL DÍA ---------- */
-// Más adelante: lista de productos disponibles en el turno (cambia a diario).
 function renderProductos(){
-  document.getElementById("v-productos").innerHTML=`<div class="page-h"><h2>Productos del día</h2><p>Lo que hay disponible en tu turno.</p></div>
-  <div class="soon"><img src="media/mascota.webp" width="240" height="186" alt="" loading="lazy"><span class="lbl">${ic("sparkles","sm")}En preparación</span><h3>Próximamente</h3><p>Aquí verás cada día los productos disponibles en tu turno.</p></div>`;
+  const vista=document.getElementById("v-productos");
+  if(window.mountPicantitoStock)window.mountPicantitoStock(vista);
+  else vista.textContent="Productos no disponible. Recarga la página.";
 }
 
 /* ---------- GUÍA ---------- */
