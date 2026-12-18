@@ -1,0 +1,5 @@
+project_id = "limpieza-picantito"
+
+# The function validates the bearer token with Supabase Auth before every operation.
+[functions.stock]
+verify_jwt = false
