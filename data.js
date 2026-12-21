@@ -5,7 +5,7 @@
    ===================================================================== */
 window.DATA = {
   // Fecha del lunes de la semana del rol (AAAA-MM-DD)
-  lunes: "2026-12-14",
+  lunes: "2026-12-21",
 
   // ROL: nombre y zona de lunes a domingo
   rol: {
