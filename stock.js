@@ -17,7 +17,13 @@
   };
   const empty = () => ({ categoria: "", producto: "", estado: "sin_confirmar", cantidad: "", unidad: "", nota: "" });
   let session;
-  try { session = JSON.parse(sessionStorage.getItem(key)); } catch { session = null; }
+  let rememberSession = false;
+  try {
+    const tabSession = sessionStorage.getItem(key);
+    const savedSession = tabSession ? null : localStorage.getItem(key);
+    session = JSON.parse(tabSession || savedSession);
+    rememberSession = Boolean(savedSession);
+  } catch { session = null; }
   let photoUrl;
   let loading = false;
   let publicLoading = false;
@@ -26,8 +32,9 @@
   function setSession(next) {
     session = next;
     try {
-      if (next) sessionStorage.setItem(key, JSON.stringify(next));
-      else sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+      localStorage.removeItem(key);
+      if (next) (rememberSession ? localStorage : sessionStorage).setItem(key, JSON.stringify(next));
     } catch { /* Session still works while this page is open. */ }
   }
 
@@ -95,13 +102,16 @@
     layout('<form class="stock-panel" data-stock-login><h3>Acceso del equipo</h3>' +
       '<label>Correo <input name="email" type="email" autocomplete="username" required></label>' +
       '<label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>' +
+      '<label class="stock-remember"><input name="remember" type="checkbox"> Mantener sesión en este equipo</label>' +
       '<button class="btn" type="submit">Entrar</button></form>', message);
     root.querySelector("form").onsubmit = event => {
       event.preventDefault();
       const form = event.currentTarget;
       protect(async () => {
         status("Iniciando sesión…");
-        await signIn("password", Object.fromEntries(new FormData(form)));
+        const fields = new FormData(form);
+        rememberSession = fields.has("remember");
+        await signIn("password", { email: fields.get("email"), password: fields.get("password") });
         form.reset();
         await open();
       }, event.submitter);
@@ -131,7 +141,7 @@
     return '<form class="stock-panel" data-stock-upload><h3>Cargar foto de cocina</h3>' +
       '<p>Adjunta la misma foto que enviaste al grupo de WhatsApp.</p>' +
       '<label>Foto del inventario <input name="photo" type="file" accept="image/*" required></label>' +
-      '<button type="submit" class="btn">Leer foto y enviar a revisión</button></form>';
+      '<button type="submit" class="btn">Subir foto del kardex</button></form>';
   }
 
   async function jpeg(file) {
@@ -187,7 +197,8 @@
 
   function reviewForm(data) {
     if (!data.draft_id) return '<p class="stock-panel">No hay fotos pendientes para esta fecha.</p>';
-    return '<form class="stock-panel" data-stock-publish><h3>Revisar borrador</h3>' +
+    const heading = data.draft_auto_published ? "Revisar stock publicado" : "Revisar borrador";
+    return '<form class="stock-panel" data-stock-publish><h3>' + heading + '</h3>' +
       '<p>Compara cada producto con la foto antes de publicar.</p>' +
       (data.draft_warning ? '<p class="stock-warning">' + esc(data.draft_warning) + '</p>' : "") +
       '<details><summary>Ver foto de cocina</summary><img alt="Inventario enviado por cocina" data-stock-photo hidden></details>' +
@@ -224,8 +235,9 @@
         status("Leyendo la foto. Esto puede tardar unos segundos…");
         const photo = await jpeg(upload.elements.photo.files[0]);
         const result = await api("upload", { day: selected, body: photo, type: "image/jpeg" });
-        await open(selected, result.count ? "Foto recibida. " + result.count + " productos pendientes de revisión." :
-          "Foto recibida. El encargado completará la lectura.");
+        await open(selected, result.published
+          ? "Stock publicado para el " + displayDay(selected) + "."
+          : "Foto recibida. El encargado debe revisar el borrador antes de publicarlo.");
       }, event.submitter);
     };
 
