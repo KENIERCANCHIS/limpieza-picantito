@@ -217,7 +217,7 @@ Deno.serve(async req => {
 
     if (op === "read" && req.method === "GET") {
       const fields = review
-        ? "published_items,published_at,draft_id,draft_items,draft_warning"
+        ? "published_items,published_at,draft_id,draft_items,draft_warning,draft_auto_published"
         : "published_items,published_at";
       const [row] = await (await service(filter + "&select=" + fields)).json();
       return reply({ day, today, tomorrow, role, ...row });
@@ -248,20 +248,26 @@ Deno.serve(async req => {
         console.warn("Stock image extraction failed:", error instanceof Error ? error.message : "unknown");
         warning = "No se pudo leer la foto automáticamente. Revisa la imagen y agrega los productos.";
       }
+      // Publish legible rows and hold uncertain readings for the manager.
+      const safeItems = items.map(({ nota, ...item }) => nota && item.estado !== "sin_confirmar"
+        ? { ...item, estado: "sin_confirmar", cantidad: null, unidad: "" }
+        : item);
+      const automaticItems = !warning && safeItems.some(item => item.estado !== "sin_confirmar")
+        ? safeItems : null;
       const draft = crypto.randomUUID();
       await service(photoPath(draft), { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: bytes });
-      const result = await service("/rest/v1/rpc/save_stock_draft", {
+      const result = await service("/rest/v1/rpc/save_stock_upload", {
         method: "POST", headers: jsonHeaders,
         body: JSON.stringify({
           requested_day: day, new_draft: draft, items, warning,
-          uploaded_at: uploadedAt, uploader: id,
+          uploaded_at: uploadedAt, uploader: id, automatic_items: automaticItems,
         }),
       });
       if (!await result.json()) {
         await service(photoPath(draft), { method: "DELETE" }).catch(() => {});
         throw new RequestError(409, "Ya llegó una foto más reciente para esa fecha.");
       }
-      return reply({ day, draft, count: items.length, warning });
+      return reply({ day, draft, count: items.length, warning, published: automaticItems !== null });
     }
 
     if (op === "publish" && req.method === "POST" && role === "encargado") {
