@@ -5,7 +5,7 @@
    ===================================================================== */
 window.DATA = {
   // Fecha del lunes de la semana del rol (AAAA-MM-DD)
-  lunes: "2026-12-14",
+  lunes: "2026-12-21",
 
   // ROL: nombre y zona de lunes a domingo
   rol: {
@@ -15,35 +15,42 @@ window.DATA = {
       { nombre: "Jayro", dias: ["CAJA", "CAJA", "—", "CAJA", "CAJA", "CAJA", "CAJA"] },
       { nombre: "Carlos", dias: ["—", "SALÓN", "TERRAZA", "SALÓN", "—", "SALÓN 1", "TERRAZA"] },
       { nombre: "Cesia", dias: ["—", "—", "CAJA", "—", "—", "—", "—"] },
-      { nombre: "Anderson", dias: ["—", "—", "—", "—", "—", "TERRAZA", "SALÓN 2"] },
+      { nombre: "Anderson", dias: ["—", "—", "—", "SALÓN", "TERRAZA", "TERRAZA", "SALÓN 2"] },
+      { nombre: "Mariebis", dias: ["—", "—", "—", "—", "SALÓN", "—", "—"] },
     ],
     P2: [
-      { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "2.º PISO", "1.ER PISO", "2.º PISO", "3.ER PISO", "2.º PISO (apoyo)"] },
-      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "—", "TERRAZA", "1.ER PISO", "TERRAZA", "2.º PISO"] },
+      { nombre: "Alejandra", dias: ["TERRAZA", "1.ER PISO", "2.º PISO", "—", "TERRAZA", "3.ER PISO", "2.º PISO"] },
+      { nombre: "Jhakelin", dias: ["1.ER PISO", "2.º PISO", "TERRAZA", "1.ER PISO", "2.º PISO", "TERRAZA", "1.ER PISO"] },
       { nombre: "Jeancarlos", dias: ["—", "TERRAZA", "—", "—", "—", "—", "TERRAZA"] },
-      { nombre: "Oscar", dias: ["—", "—", "1.ER PISO (PT)", "—", "1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO (PT)"] },
+      { nombre: "Oscar", dias: ["—", "—", "—", "2.º PISO", "1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO (PT)"] },
       { nombre: "Jhesli", dias: ["1.ER PISO (PT)", "1.ER PISO (PT)", "1.ER PISO", "1.ER PISO (PT)", "1.ER PISO (PT)", "APOYO (HOST)", "APOYO (HOST)"] },
-      { nombre: "Allisson", dias: ["—", "—", "1.ER PISO (PT)", "—", "—", "—", "—"] },
-      { nombre: "Sebastian", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA", "CAJA"] },
-      { nombre: "Maria", dias: ["2.º PISO", "—", "TERRAZA", "2.º PISO", "TERRAZA", "1.ER PISO", "3.ER PISO"] },
-      { nombre: "Mariebis", dias: ["—", "—", "—", "—", "—", "2.º PISO", "1.ER PISO"] },
+      { nombre: "Allisson", dias: ["—", "—", "—", "1.ER PISO", "—", "—", "—"] },
+      { nombre: "Sebastian", dias: ["CAJA", "CAJA", "CAJA", "CAJA", "1.ER PISO (PT)", "CAJA", "CAJA"] },
+      { nombre: "Maria", dias: ["2.º PISO", "—", "1.ER PISO", "TERRAZA", "1.ER PISO", "1.ER PISO", "2.º PISO (apoyo)"] },
+      { nombre: "Mariebis", dias: ["—", "—", "—", "—", "—", "2.º PISO", "3.ER PISO"] },
       { nombre: "Carlos", dias: ["—", "—", "—", "—", "1.ER PISO", "—", "—"] },
+      { nombre: "Marcela", dias: ["—", "—", "1.ER PISO (PT)", "—", "—", "—", "—"] },
+      { nombre: "Eduardo", dias: ["—", "—", "—", "—", "TERRAZA", "—", "—"] },
+      { nombre: "Cesia", dias: ["—", "—", "—", "—", "CAJA", "—", "—"] },
     ],
     // TURNO NOCHE del Picantito 2 (3:50 pm – 12:30 am; cierre avanzado a las 11:30 pm)
     P2N: [
-      { nombre: "Anderson", dias: ["TERRAZA", "SALÓN", "TERRAZA", "—", "2.º PISO", "—", "—"] },
-      { nombre: "Allisson", dias: ["SALÓN", "2.º PISO", "SALÓN", "—", "TERRAZA", "SALÓN", "SALÓN"] },
-      { nombre: "Oscar", dias: ["2.º PISO", "TERRAZA", "2.º PISO", "—", "SALÓN", "—", "2.º PISO"] },
-      { nombre: "Jeancarlos", dias: ["—", "—", "—", "—", "—", "2.º PISO", "—"] },
-      { nombre: "Beatriz", dias: ["CAJA", "CAJA", "CAJA", "—", "CAJA", "CAJA", "CAJA"] },
-      { nombre: "Jhesli", dias: ["—", "—", "—", "—", "SALÓN", "TERRAZA", "SALÓN"] },
-      { nombre: "Maria", dias: ["—", "—", "—", "—", "—", "—", "TERRAZA"] },
+      { nombre: "Anderson", dias: ["TERRAZA", "SALÓN", "TERRAZA", "—", "—", "—", "—"] },
+      { nombre: "Allisson", dias: ["SALÓN", "2.º PISO", "SALÓN", "—", "TERRAZA", "SALÓN", "2.º PISO"] },
+      { nombre: "Oscar", dias: ["2.º PISO", "TERRAZA", "2.º PISO", "—", "SALÓN", "—", "TERRAZA"] },
+      { nombre: "Jeancarlos", dias: ["—", "—", "—", "—", "TERRAZA", "2.º PISO", "—"] },
+      { nombre: "Beatriz", dias: ["—", "CAJA", "CAJA", "—", "—", "CAJA", "CAJA"] },
+      { nombre: "Jhesli", dias: ["—", "—", "—", "—", "2.º PISO", "TERRAZA", "SALÓN"] },
+      { nombre: "Maria", dias: ["—", "—", "—", "—", "—", "—", "SALÓN"] },
+      { nombre: "Sebastian", dias: ["CAJA", "—", "—", "—", "CAJA", "—", "—"] },
+      { nombre: "Alejandra", dias: ["—", "—", "—", "—", "2.º PISO", "—", "—"] },
+      { nombre: "Marcela", dias: ["—", "—", "—", "—", "SALÓN", "—", "—"] },
     ],
   },
 
   notasRol: {
     P1: ["Limpieza profunda y capacitación (4:30 p. m.).", "Jayro: regado de jardín.", "Capacitación (4:30 p. m.).", "", "Limpieza profunda en Picantito 2.", "Jayro: regado de jardín.", ""],
-    P2: ["Limpieza profunda y capacitación (4:30 p. m.).", "", "Capacitación (4:30 p. m.).", "", "Limpieza profunda.", "", ""],
+    P2: ["Reunión general (4:30 p. m.).", "", "Limpieza profunda.", "", "", "Alejandra figura en tiempo completo y en medio tiempo. Se muestra una sola asignación.", "Alejandra figura en tiempo completo y en medio tiempo. Se muestra una sola asignación."],
     P2N: ["", "", "", "El horario no indica personal para el turno noche.", "", "", ""],
   },
 
