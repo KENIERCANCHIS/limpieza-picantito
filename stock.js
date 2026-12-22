@@ -20,6 +20,8 @@
   try { session = JSON.parse(sessionStorage.getItem(key)); } catch { session = null; }
   let photoUrl;
   let loading = false;
+  let publicLoading = false;
+  const panelMode = new URLSearchParams(location.search).get("stock");
 
   function setSession(next) {
     session = next;
@@ -195,11 +197,10 @@
   }
 
   async function open(day, message = "") {
-    const mode = new URLSearchParams(location.search).get("stock");
     const identity = await api("read");
     const manager = identity.role === "encargado";
     const canUpload = manager || identity.role === "cocina";
-    const uploadOnly = mode === "cocina" && canUpload;
+    const uploadOnly = panelMode === "cocina" && canUpload;
     const review = manager && !uploadOnly;
     const selected = canUpload ? (day || (uploadOnly || !manager ? identity.tomorrow : identity.today)) : identity.today;
     const data = selected === identity.today && !review ? identity : await api("read", { day: selected, review });
@@ -263,10 +264,35 @@
     };
   }
 
+  async function showPublicStock() {
+    if (publicLoading) return;
+    publicLoading = true;
+    const controls = '<div class="stock-actions"><button type="button" class="btn ghost" data-public-refresh>Actualizar</button>' +
+      '<a class="btn ghost" href="?stock=encargado#productos">Administrar stock</a></div>';
+    try {
+      layout(controls, "Consultando el stock de hoy…");
+      const res = await fetch(config.url + "/rest/v1/rpc/stock_public_today", {
+        headers: { apikey: config.publishableKey }, cache: "no-store",
+      });
+      if (!res.ok) throw new Error("No se pudo consultar el stock. Intenta de nuevo.");
+      const data = await res.json();
+      const lastUpdated = data.published_at ? '<p>Actualizado: ' + esc(displayTime(data.published_at)) + '</p>' : "";
+      layout('<h3>Stock del ' + esc(displayDay(data.day)) + '</h3>' + lastUpdated +
+        controls + available(data.published_items));
+    } catch {
+      layout(controls, "No se pudo consultar el stock. Intenta de nuevo.");
+    } finally {
+      publicLoading = false;
+      root.querySelector("[data-public-refresh]").onclick = showPublicStock;
+    }
+  }
+
   window.mountPicantitoStock = container => {
     if (root.parentElement !== container) container.replaceChildren(root);
     if (!config.url || !config.publishableKey) {
       layout('<p class="stock-panel">El stock de Picantito 2 se habilitará cuando esté conectado el servicio.</p>');
+    } else if (panelMode !== "cocina" && panelMode !== "encargado") {
+      showPublicStock();
     } else if (!session) {
       login();
     } else if (!root.firstChild || !root.querySelector("[data-stock-publish]")) {
